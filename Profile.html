@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanmai Chukka | AI &amp; Machine Learning Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of Tanmai Chukka, a computer science graduate focused on AI and machine learning. Visitors read about an ML internship, browse three projects (fraud detection, skin-disease image classifier, RAG PDF chatbot), skills and certifications, and find contact details. Clean, light and dark themed résumé site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f6;--surface:#ffffff;--ink:#13222b;--muted:#51636d;--line:#d3dde2;
+  --brand:#0e5a63;--brand-ink:#ffffff;--accent:#c47f00;--tint:#e1eef0;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a20;--surface:#16252d;--ink:#e8f0f3;--muted:#9db0b9;--line:#2a3d47;
+  --brand:#5cc3cf;--brand-ink:#0b1519;--accent:#f0b43c;--tint:#193540;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a20;--surface:#16252d;--ink:#e8f0f3;--muted:#9db0b9;--line:#2a3d47;
+  --brand:#5cc3cf;--brand-ink:#0b1519;--accent:#f0b43c;--tint:#193540;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0}
+h2{font-size:clamp(1.7rem,3.4vw,2.2rem);font-weight:700;margin-bottom:28px}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+section{padding:72px 0;border-top:1px solid var(--line)}
+
+header.nav{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font:700 1.1rem var(--head);color:var(--ink);text-decoration:none}
+.nav nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+.nav nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:36px;height:36px;cursor:pointer;font-size:1rem}
+@media(max-width:640px){.nav nav a.hide-s{display:none}}
+
+.hero{padding:88px 0 72px;border-top:0}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;letter-spacing:-.02em;max-width:14ch}
+.hero .lead{font-size:1.2rem;color:var(--muted);margin:24px 0 32px;max-width:58ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:500;text-decoration:none;border:1px solid var(--brand)}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{color:var(--brand)}
+.btn:hover{filter:brightness(1.08)}
+
+.flow{display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.flow div{flex:1 1 180px;padding:20px 22px;border-right:1px solid var(--line);position:relative}
+.flow div:last-child{border-right:0}
+.flow b{display:block;font:700 1.5rem var(--head)}
+.flow span{color:var(--muted);font-size:.92rem}
+.flow div:last-child b{color:var(--brand)}
+@media(max-width:700px){.flow div{border-right:0;border-bottom:1px solid var(--line)}.flow div:last-child{border-bottom:0}}
+
+.job{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.job header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.job .when{color:var(--muted);font-size:.95rem}
+.job ul{margin:0;padding-left:1.2em}
+.job li{margin-bottom:.7em;max-width:72ch}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:500 .98rem var(--body);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.panel[hidden]{display:none}
+.panel .sub{color:var(--muted);margin-bottom:22px}
+.steps{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.steps li{background:var(--tint);border-radius:8px;padding:14px 16px;font-size:.95rem;line-height:1.45;position:relative}
+.steps li b{display:block;font-family:var(--head);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:.88rem;color:var(--muted)}
+.panel ul.pts{padding-left:1.2em;margin:0 0 22px}
+.panel ul.pts li{margin-bottom:.6em;max-width:72ch}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.skills div{border-left:3px solid var(--brand);padding:2px 0 2px 18px}
+.skills h3{margin-bottom:8px;font-size:1.05rem}
+.skills p{color:var(--muted);margin:0;font-size:.98rem}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px}
+.two ul{padding-left:1.2em;margin:8px 0 0}
+.two li{margin-bottom:.4em}
+.small{color:var(--muted);font-size:.95rem}
+
+.contact{display:flex;flex-direction:column;gap:6px;font-size:1.15rem}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.nav,#theme{display:none}section{padding:24px 0;break-inside:avoid}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Tanmai Chukka</a>
+    <nav aria-label="Main">
+      <a href="#experience" class="hide-s">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="hide-s">Skills</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch colour theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>AI and Machine Learning Engineer</h1>
+    <p class="lead">I’m Tanmai, a Computer Science graduate (B.Tech, CGPA 8.6/10) with hands-on experience in AI and machine learning. I train and evaluate models, then wrap them in working apps with Flask and Streamlit.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn ghost" href="mailto:tanmaichukka684@gmail.com">Email me</a>
+    </div>
+    <div class="flow" aria-label="Highlights from my work">
+      <div><b>6.36M</b><span>transaction records analysed in my fraud detection internship</span></div>
+      <div><b>10,015</b><span>dermoscopic images across 7 skin disease classes</span></div>
+      <div><b>99.5%</b><span>test accuracy with XGBoost on the fraud dataset</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <article class="job">
+      <header>
+        <div><h3>AI &amp; Machine Learning Intern</h3><span class="small">Smart Bridge</span></div>
+        <span class="when">Sep 2025 – Feb 2026</span>
+      </header>
+      <ul>
+        <li>Analysed a payment dataset of 6.36 million records (amount, transaction type, sender and receiver balances, fraud labels). Found a heavy imbalance between fraudulent and legitimate transactions and built a balanced training set of 20,000 records.</li>
+        <li>Cleaned and preprocessed the data, then trained and compared Decision Tree, Random Forest and XGBoost models using accuracy, precision, recall and F1-score. XGBoost reached 99.5% accuracy on the test data.</li>
+        <li>Saved the best model with Pickle and built a Streamlit app that takes transaction details and predicts whether a payment is fraudulent or legitimate.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="tabs" role="tablist" aria-label="Projects">
+      <button role="tab" id="t0" aria-selected="true" aria-controls="p0">Skin disease diagnosis</button>
+      <button role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">PDF chatbot (RAG)</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+      <h3>Smart Dermatology Support Platform</h3>
+      <p class="sub">Image-based diagnosis of skin conditions, with guidance on what to do next.</p>
+      <ol class="steps">
+        <li><b>Data</b>HAM10000: 10,015 images, 7 classes. Imbalance fixed with oversampling; images prepared at 300×300.</li>
+        <li><b>Model</b>EfficientNetB3 with transfer learning in TensorFlow and Keras.</li>
+        <li><b>Training</b>Phase 1 with frozen layers, phase 2 fine-tuning the top 20 layers.</li>
+        <li><b>App</b>Flask web app with image upload, prediction, severity and precautions.</li>
+      </ol>
+      <ul class="pts">
+        <li>Evaluated with accuracy, precision, recall, F1-score and a confusion matrix.</li>
+        <li>Added a nearby hospital search using the OpenStreetMap API, so a result leads to a next step.</li>
+      </ul>
+      <ul class="chips"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>EfficientNetB3</li><li>Flask</li><li>HTML/CSS/JS</li><li>OpenStreetMap API</li></ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+      <h3>RAG-Based PDF Chatbot</h3>
+      <p class="sub">Upload several PDFs and ask questions answered from their content.</p>
+      <ol class="steps">
+        <li><b>Ingest</b>Streamlit and LangChain extract text and split it into overlapping chunks.</li>
+        <li><b>Embed</b>Hugging Face BGE embeddings stored in a FAISS index.</li>
+        <li><b>Sync</b>SHA-256 hashes and a JSON manifest detect duplicate, changed and deleted PDFs.</li>
+        <li><b>Answer</b>Qwen2.5:7B via Ollama writes answers from the retrieved context.</li>
+      </ol>
+      <ul class="pts">
+        <li>Incremental FAISS indexing adds new documents without rebuilding the whole index.</li>
+        <li>SQLite-backed user authentication and profile management.</li>
+      </ul>
+      <ul class="chips"><li>Python</li><li>LangChain</li><li>Hugging Face</li><li>FAISS</li><li>Ollama</li><li>Streamlit</li><li>SQLite</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Programming and data</h3><p>Python, Java, SQL, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn</p></div>
+      <div><h3>Machine learning and deep learning</h3><p>Supervised and unsupervised learning, classification, regression, CNNs, transfer learning, feature engineering, hyperparameter tuning, model evaluation, TensorFlow, Keras</p></div>
+      <div><h3>Generative AI and NLP</h3><p>LLMs, retrieval-augmented generation, Hugging Face, LangChain, Ollama, Sentence Transformers, embeddings, FAISS, prompt engineering</p></div>
+      <div><h3>Tools</h3><p>Flask, Streamlit, REST APIs, MySQL, SQLite, Git, GitHub, Jupyter Notebook</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <h3>B.Tech, Computer Science Engineering</h3>
+      <p class="small">Vignan’s Lara Institute of Technology and Sciences<br>2022 – 2026 · CGPA 8.6 / 10</p>
+    </div>
+    <div>
+      <h2>Certifications and achievements</h2>
+      <ul>
+        <li>Google Cloud Gen AI Academy APAC 2026, Cohort 3</li>
+        <li>NPTEL: Python Programming and Java Programming</li>
+        <li>HackerRank: Java Certification</li>
+        <li>CodeChef: Problem Solver (Silver Badge)</li>
+        <li>LeetCode: 100 Days Streak Badge</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Let’s talk</h2>
+    <p>I’m looking for an AI/ML role where I can work on real problems and keep growing. The quickest way to reach me:</p>
+    <div class="contact">
+      <a href="mailto:tanmaichukka684@gmail.com">tanmaichukka684@gmail.com</a>
+      <a href="tel:+447435587172">+44 7435 587172</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Tanmai Chukka</div></footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(i){
+    tabs.forEach(function(t,j){
+      var on=i===j;
+      t.setAttribute('aria-selected',on);
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i-1+tabs.length)%tabs.length:null;
+      if(n!==null){show(n);tabs[n].focus();}
+    });
+  });
+  document.getElementById('theme').addEventListener('click',function(){
+    var r=document.documentElement;
+    var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    r.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
